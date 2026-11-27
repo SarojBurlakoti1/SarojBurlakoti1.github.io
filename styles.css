@@ -1,0 +1,1029 @@
+/*
+  LESSON 3: CSS (how things LOOK).  Version 2: Utah State "Aggie Blue" design.
+
+  Every CSS rule has the same shape:
+
+      selector {
+        property: value;
+      }
+
+  The SELECTOR says WHICH elements to style:
+      h1            → every <h1> tag
+      .card         → every element with class="card"   (the dot means "class")
+      .card h3      → every <h3> that is INSIDE a .card
+      .section.alt  → elements that have BOTH classes, "section" and "alt"
+
+  The PROPERTIES say HOW to style them: color, size, spacing, and so on.
+
+  This file is read top to bottom. If two rules disagree, the later one wins.
+*/
+
+/* ------------------------------------------------------------------
+   1. VARIABLES: your design choices, in ONE place.
+   Use them anywhere as var(--name). Change one here → the whole site updates.
+   ------------------------------------------------------------------ */
+:root {
+  /* Utah State University brand colors (from usu.edu/brand) */
+  --navy: #0f2439;           /* "Aggie Blue": the official USU primary color */
+  --navy-deep: #0a1a2a;      /* a slightly darker shade, for the footer */
+  --sky: #288dc2;            /* USU "Sky Blue": decorative lines only */
+  --electric: #01add8;       /* USU "Electric Blue": small accents ON navy */
+
+  /* Text and backgrounds on the LIGHT parts of the page */
+  --bg: #ffffff;             /* white sections */
+  --bg-alt: #f2f5f9;         /* the alternating pale blue-grey sections */
+  --surface: #ffffff;        /* cards */
+  --text: #1e252b;           /* main text */
+  --text-muted: #495057;     /* secondary text */
+  --border: #dee2e6;         /* thin lines */
+  --link: #226baa;           /* links: a readable blue */
+
+  /* Text on the DARK (navy) parts of the page */
+  --on-navy: #ffffff;
+  --on-navy-muted: #c3cedb;
+  --line-on-navy: rgba(255, 255, 255, 0.16); /* white at 16% strength */
+
+  /* Fonts: a classic serif for headings, a clean sans-serif for reading */
+  --font-heading: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --max-width: 1080px;       /* content never gets wider than this */
+  --gutter: 24px;            /* minimum space at the screen edges */
+  --radius: 12px;            /* how round the corners are */
+}
+
+/* ------------------------------------------------------------------
+   2. BASICS: apply to the whole page.
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;     /* width includes padding + border: easier math */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;            /* 1rem = 16px */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--navy);
+}
+
+/* Visible outline for keyboard users (Tab key). */
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* On navy backgrounds, use the bright blue so the outline is still visible. */
+.site-header :focus-visible,
+.hero :focus-visible,
+.contact :focus-visible {
+  outline-color: var(--electric);
+}
+
+/* ICONS: one rule styles every <svg class="icon"> on the page.
+   SVG shapes understand CSS: "stroke" = line color, "fill" = inside color.
+   "currentColor" = use the same color as the text around it. */
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;      /* rounded line ends: softer, friendlier look */
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------------
+   3. FULL-WIDTH BANDS with centered content.
+   Each band's BACKGROUND stretches edge to edge, but its CONTENT stays
+   within --max-width. The trick: big left/right padding.
+       max(A, B) = whichever is bigger.
+   On phones the padding is 24px. On wide screens it grows so the content
+   is exactly --max-width wide, centered.
+   ------------------------------------------------------------------ */
+.site-header,
+.hero,
+.section,
+.site-footer {
+  padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2);
+}
+
+.section {
+  padding-block: 72px;
+  background: var(--bg);
+}
+
+/* Every other section gets the pale background: this creates the "bands". */
+.section.alt {
+  background: var(--bg-alt);
+}
+
+/* Centered section titles with a short blue line underneath. */
+.section h2 {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 48px;
+}
+/* "::after" adds a small decoration AFTER the heading text, made purely in CSS
+   (it's not in the HTML at all). Here: a 48px × 3px blue bar. */
+.section h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background: var(--sky);
+}
+
+/* Paragraphs directly in a section: comfortable line length, centered block. */
+.section > p {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+/* A one-line summary under a section title. */
+.section > .section-intro {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: -24px;
+  margin-bottom: 40px;
+}
+
+/* "See all on Google Scholar →" style link at the end of a section. */
+.section > .section-more {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+/* A smaller centered title INSIDE a section, e.g. "Selected Projects". */
+.subheading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: center;
+  margin: 72px 0 32px;
+}
+
+/* "At a glance" number tiles in the About section. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row on phones */
+  gap: 12px;
+  max-width: 860px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  text-align: center;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+}
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--navy);
+}
+.stat-label {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------
+   4. HEADER + MENU (navy bar, using FLEXBOX)
+   ------------------------------------------------------------------ */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 12px;
+  background: var(--navy);
+  border-bottom: 1px solid var(--line-on-navy);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--on-navy);
+  text-decoration: none;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line-on-navy); /* hairline edge so it shows on navy */
+}
+.brand:hover {
+  color: var(--on-navy);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px;              /* 44px-tall tap target */
+  font-size: 0.95rem;
+  color: var(--on-navy-muted);
+  text-decoration: none;
+  border-radius: 8px;
+}
+.nav-links a:hover {
+  color: var(--on-navy);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------------------------------------------
+   5. HERO: navy band, photo + name.
+   ------------------------------------------------------------------ */
+.hero {
+  display: flex;
+  flex-direction: column;     /* phones: photo above the text */
+  gap: 40px;
+  padding-block: 48px 72px;
+  color: var(--on-navy);
+
+  /* BACKGROUND LAYERS: you can stack several images, separated by commas.
+     The FIRST one is on top. Here, top to bottom:
+       1. the vine drawing (images/vine.svg)
+       2. a soft blue glow (a "radial gradient": color fading out in a circle)
+       3. the solid navy color underneath everything */
+  background-color: var(--navy);
+  background-image:
+    url('images/vine.svg'),
+    radial-gradient(circle at 85% 10%, rgba(40, 141, 194, 0.22), transparent 55%);
+  background-repeat: no-repeat;
+  background-position: right -90px bottom -30px, 0 0;
+  background-size: auto 55%, 100% 100%;
+}
+
+.profile-photo {
+  display: block;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 4 / 5;        /* portrait shape, like a printed photo */
+  object-fit: cover;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55); /* soft shadow = depth */
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  display: flex;              /* logo and text side by side */
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--electric);
+  margin-bottom: 16px;
+}
+
+/* USU logo: it has a white background, so we give it rounded corners
+   and a little padding to make it look like a deliberate white badge. */
+.usu-logo {
+  width: auto;
+  height: 44px;
+  padding: 4px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 4.75rem); /* grows with the screen */
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.hero-focus {
+  color: var(--on-navy-muted);
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ------------------------------------------------------------------
+   6. BUTTONS
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;           /* big enough for a finger */
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+/* Buttons that sit ON NAVY (hero + contact): outlined in white. */
+.hero .btn,
+.contact .btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--on-navy);
+}
+.hero .btn:hover,
+.contact .btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--on-navy);
+  color: var(--on-navy);
+}
+
+/* The main button: solid white with navy text. */
+.hero .btn-primary,
+.contact .btn-primary {
+  background: var(--on-navy);
+  border-color: var(--on-navy);
+  color: var(--navy);
+}
+.hero .btn-primary:hover,
+.contact .btn-primary:hover {
+  background: #e1eaf9;        /* USU "Blue Light" */
+  border-color: #e1eaf9;
+  color: var(--navy);
+}
+
+/* ------------------------------------------------------------------
+   7. RESEARCH CARDS (GRID)
+   "repeat(auto-fill, minmax(290px, 1fr))" = as many columns as fit,
+   each at least 290px wide. 1 column on phones, 3 on laptops.
+   ------------------------------------------------------------------ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 24px 28px;
+  box-shadow: 0 1px 2px rgba(15, 36, 57, 0.06);
+}
+
+/* The rounded square that holds each card's icon. */
+.card-icon {
+  display: grid;
+  place-items: center;        /* grid's shortcut for "center it both ways" */
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: #e1eaf9;        /* USU "Blue Light" */
+  color: var(--navy);         /* the icon uses this color via currentColor */
+}
+.card-icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.card h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
+   7b. SELECTED PROJECTS: bigger cards with years + tool tags.
+   ------------------------------------------------------------------ */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy); /* a bold navy edge on the left */
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 36, 57, 0.06);
+}
+.project p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* The first project spans the whole row ("1 / -1" = from first line to last line). */
+.project-featured {
+  grid-column: 1 / -1;
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.project h4 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.project-years {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--link);
+  white-space: nowrap;        /* never break "2024 – 2026" over two lines */
+}
+
+.project-link {
+  font-weight: 500;
+  margin-top: auto;           /* pushes the link to the bottom of the card */
+}
+
+/* ------------------------------------------------------------------
+   7c. PUBLICATIONS
+   ------------------------------------------------------------------ */
+.pub-groups {
+  display: grid;
+  gap: 48px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.pub-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.pub-group h3 .icon {
+  color: var(--sky);
+}
+
+.pubs {
+  list-style: none;           /* <ol> is a numbered list; we hide the numbers */
+  margin: 0;
+  padding: 0;
+}
+
+.pub {
+  padding: 18px 0 18px 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+/* a small blue bar on the left of each publication */
+.pub::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--sky);
+}
+.pub p {
+  margin: 0;
+}
+
+.pub-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.pub-authors {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.pub-authors strong {
+  color: var(--text);         /* your name stands out */
+}
+.pub-venue {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------
+   8. TIMELINE (Experience + Education)
+   A vertical line down the left, with a dot for each entry.
+   "position: relative" on the item + "position: absolute" on the dot
+   lets us place the dot exactly on the line.
+   ------------------------------------------------------------------ */
+.timeline {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  gap: 4px 32px;
+  padding: 0 0 44px 32px;
+  border-left: 2px solid var(--border); /* the vertical line */
+}
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* The dot (again made with ::before, no HTML needed). */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -9px;                 /* half the dot sits left of the line, so it's centered on it */
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--navy);
+}
+
+.when {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 0;
+}
+
+.timeline-item h3 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.where {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.timeline-item ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+}
+.timeline-item li {
+  margin-bottom: 6px;
+}
+.timeline-item p:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------
+   9. SKILLS: three cards, each with rounded "tags".
+   ------------------------------------------------------------------ */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.skill-group h3 {
+  display: flex;              /* icon and words side by side */
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.skill-group h3 .icon,
+.two-col h3 .icon {
+  color: var(--sky);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  background: var(--bg-alt);
+  border-radius: 999px;       /* pill shape */
+}
+
+/* ------------------------------------------------------------------
+   9b. PRESENTATIONS: one white card per talk or poster.
+   ------------------------------------------------------------------ */
+.talks {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.talk {
+  display: grid;
+  gap: 4px 28px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 36, 57, 0.06);
+}
+
+.talk-year {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--navy);
+  margin: 0;
+}
+
+/* Small pill labels: "ORAL" (solid navy) and "POSTER" (pale blue). */
+.badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-oral {
+  background: var(--navy);
+  color: #ffffff;
+}
+.badge-poster {
+  background: #e1eaf9;
+  color: var(--navy);
+}
+/* "In press" label next to a publication title */
+.badge-status {
+  margin: 0 0 0 6px;
+  vertical-align: 2px;
+  background: #fdf3dc;
+  color: #7a4f06;
+}
+
+.talk h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.talk-authors {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0 0 2px;
+}
+.talk-authors strong {
+  color: var(--text);
+}
+
+.talk-venue {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.talk-award {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.talk-award .icon {
+  width: 20px;
+  height: 20px;
+  color: #b7791f;             /* gold, for the award ribbon */
+}
+
+/* ------------------------------------------------------------------
+   10. AWARDS + LEADERSHIP
+   ------------------------------------------------------------------ */
+.two-col {
+  display: grid;
+  gap: 48px;
+}
+
+.two-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item-list li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.item-title {
+  display: block;
+  font-weight: 500;
+}
+
+.item-meta {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Small blue label above an outreach item: "PRESENTER · AUGUST 2024" */
+.item-role {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+/* Extra space above a second heading in the same column. */
+.two-col .h3-spaced {
+  margin-top: 48px;
+}
+
+/* ------------------------------------------------------------------
+   10b. GALLERY: photo cards with captions.
+   ------------------------------------------------------------------ */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;   /* phones: one photo per row */
+  gap: 20px;
+}
+/* Tablets: 2 columns. Laptops: 4 columns. */
+@media (min-width: 560px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
+
+.gallery figure {
+  margin: 0;                  /* browsers indent <figure> by default; remove that */
+  overflow: hidden;           /* clip the photo to the rounded corners */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 36, 57, 0.06);
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;        /* every photo gets the same shape, so the grid lines up */
+  object-fit: cover;          /* fill that shape, trimming edges instead of squashing */
+}
+
+.gallery figcaption {
+  padding: 14px 18px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* A panorama across the whole gallery. "1 / -1" = from the first column line to the last. */
+.gallery .gallery-banner {
+  grid-column: 1 / -1;
+}
+.gallery .gallery-banner img {
+  aspect-ratio: 21 / 9;         /* wide and short, like a cinema screen */
+  object-position: 50% 75%;     /* trim mostly sky from the top, keep the vines */
+}
+
+/* A landscape photo that takes two columns. Phones have only one column,
+   so the span only switches on once there are at least two. */
+.gallery .gallery-wide img {
+  aspect-ratio: 5 / 3;          /* two columns wide, but the same height as its neighbours */
+}
+@media (min-width: 560px) {
+  .gallery .gallery-wide { grid-column: span 2; }
+}
+
+/* ------------------------------------------------------------------
+   11. CONTACT (navy band) + FOOTER
+   ------------------------------------------------------------------ */
+.section.contact {
+  color: var(--on-navy-muted);
+  text-align: center;
+  /* The same vine drawing as the hero, peeking in from the left this time. */
+  background-color: var(--navy);
+  background-image: url('images/vine.svg');
+  background-repeat: no-repeat;
+  background-position: left -150px bottom -80px;
+  background-size: auto 150%;
+}
+.section.contact h2 {
+  color: var(--on-navy);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  color: var(--on-navy);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+}
+.contact-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--on-navy);
+  color: var(--on-navy);
+}
+
+.site-footer {
+  padding-block: 24px;
+  background: var(--navy-deep);
+  color: var(--on-navy-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.site-footer p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
+   12. RESPONSIVE: MEDIA QUERIES.
+   Everything above is the PHONE design. These add rules for wider screens.
+   ------------------------------------------------------------------ */
+
+/* Tablets and up (700px or wider) */
+@media (min-width: 700px) {
+  .hero {
+    flex-direction: row;      /* photo on the LEFT, text on the right */
+    align-items: center;
+    gap: 64px;
+    padding-block: 88px 104px;
+    background-position: right -60px bottom -40px, 0 0;
+    background-size: auto 120%, 100% 100%; /* bigger vine on big screens */
+  }
+
+  .profile-photo {
+    width: 300px;
+  }
+
+  /* Presentations: year in its own column on the left */
+  .talk {
+    grid-template-columns: 72px 1fr;
+  }
+
+  /* At-a-glance numbers: all 4 in one row */
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .section {
+    padding-block: 96px;
+  }
+
+  /* Timeline: date in a narrow column, details beside it */
+  .timeline-item {
+    grid-template-columns: 150px 1fr;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+/* Laptops and up (900px or wider) */
+@media (min-width: 900px) {
+  .profile-photo {
+    width: 340px;
+  }
+
+  /* The header sticks to the top of the screen while you scroll. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  /* So a menu jump doesn't hide the section title under the sticky header */
+  html {
+    scroll-padding-top: 72px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   13. MOTION: smooth scrolling only if the visitor hasn't asked
+   their computer to reduce motion.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="720" viewBox="0 0 400 720" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!--
+    Decorative climbing vine, drawn with code (SVG).
+    One leaf shape is defined once (#leaf), then re-used many times with
+    different positions (translate), angles (rotate) and sizes (scale).
+  -->
+  <defs>
+    <g id="leaf">
+      <path d="M0 0 C16 -18 44 -20 64 0 C44 20 16 18 0 0 Z" fill="#ffffff" fill-opacity="0.035" />
+      <path d="M0 0 H56 M18 0 L28 -9 M34 0 L44 -8 M18 0 L28 9 M34 0 L44 8" />
+    </g>
+  </defs>
+
+  <!-- main stem -->
+  <path d="M330 720 C260 620 360 520 280 430 S170 300 230 200 S260 60 180 -20" stroke-width="2" />
+  <!-- thin second strand -->
+  <path d="M362 720 C384 640 334 580 372 500" />
+
+  <!-- leaves along the main stem (alternating sides) -->
+  <use href="#leaf" transform="translate(304 645) rotate(-35)" />
+  <use href="#leaf" transform="translate(309 571) rotate(215)" />
+  <use href="#leaf" transform="translate(312 499) rotate(-30) scale(1.05)" />
+  <use href="#leaf" transform="translate(280 430) rotate(200) scale(1.1)" />
+  <use href="#leaf" transform="translate(230 370) rotate(-40)" />
+  <use href="#leaf" transform="translate(202 319) rotate(210) scale(0.95)" />
+  <use href="#leaf" transform="translate(201 265) rotate(-25) scale(0.95)" />
+  <use href="#leaf" transform="translate(230 200) rotate(220) scale(0.9)" />
+  <use href="#leaf" transform="translate(259 135) rotate(-35) scale(0.85)" />
+  <use href="#leaf" transform="translate(257 82) rotate(205) scale(0.8)" />
+  <use href="#leaf" transform="translate(222 30) rotate(-50) scale(0.7)" />
+
+  <!-- leaves on the second strand -->
+  <use href="#leaf" transform="translate(372 610) rotate(-70) scale(0.6)" />
+  <use href="#leaf" transform="translate(358 545) rotate(195) scale(0.6)" />
+
+  <!-- curly tendrils -->
+  <path d="M312 499 c22 -6 34 6 30 18 c-3 9 -14 10 -18 3 c-3 -5 1 -10 6 -8" />
+  <path d="M202 319 c-22 -4 -32 8 -27 19 c4 8 14 8 17 1 c2 -5 -2 -9 -6 -7" />
+  <path d="M258 135 c20 -8 33 2 31 14 c-2 9 -13 11 -17 5 c-3 -5 0 -10 5 -9" />
+</svg>

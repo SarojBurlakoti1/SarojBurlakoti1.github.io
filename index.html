@@ -1,0 +1,1206 @@
+<!doctype html>
+<!--
+  LESSON 2: Structure.
+
+  New ideas in this file:
+
+  1. SEMANTIC TAGS: <header>, <nav>, <main>, <section>, <article>, <footer>.
+     Each one is just a box, but its name tells browsers, Google, and
+     screen readers (software blind people use) WHAT that part of the page is.
+
+  2. id="about" gives one element a unique name.
+     A link with href="#about" jumps to it. That's how the menu works.
+
+  3. class="card" is a LABEL. CSS uses these labels to style things.
+     Many elements can share the same class.
+
+  4. LISTS: <ul> is a bullet list, and each <li> is one item in it.
+
+  5. Small text tags: <strong> = important (bold), <em> = emphasis (italic,
+     used here for scientific names), <span> = a plain piece of text we want
+     to label with a class.
+
+  6. HEADING LEVELS go in order like an outline: <h1> your name → <h2> a section
+     → <h3> a part of that section → <h4> an item inside that part.
+
+  LESSON 3, part 2: ICONS with SVG.
+  <svg> draws a picture with code: lines, circles and curves.
+    - It stays sharp at ANY size (it's math, not pixels).
+    - It's tiny (a few lines of text instead of an image file).
+    - Its color comes from CSS, so it always matches your design.
+  Each icon below is: <svg class="icon" viewBox="0 0 24 24"> ...shapes... </svg>
+  "viewBox 0 0 24 24" means "draw on a 24 × 24 grid".
+  Several icons are adapted from Lucide (lucide.dev, free ISC license).
+  aria-hidden="true" tells screen readers to skip them (they're decoration).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saroj Burlakoti | Ph.D. Researcher, Horticulture & Plant Science</title>
+    <!-- The description is what Google shows under your name in search results. -->
+    <meta
+      name="description"
+      content="Saroj Burlakoti is a Ph.D. researcher in Plant Sciences (Horticulture) at Utah State University, working on sustainable horticulture, water conservation, and agricultural technology."
+    />
+
+    <!-- The small icon on the browser tab. -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+    <!--
+      "Open Graph" tags: what LinkedIn, WhatsApp, Facebook etc. show when
+      someone shares your link (title, text, and your photo).
+      They use your final web address, which goes live in the last lesson.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sarojburlakoti1.github.io/" />
+    <meta property="og:title" content="Saroj Burlakoti | Ph.D. Researcher, Horticulture & Plant Science" />
+    <meta property="og:description" content="Sustainable horticulture, water conservation, and agricultural technology research at Utah State University." />
+    <meta property="og:image" content="https://sarojburlakoti1.github.io/images/profile.jpg" />
+
+    <!-- LESSON 3: load two fonts from Google Fonts: "Crimson Pro" (headings) and "Inter" (body)... -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+    <!-- ...and connect OUR stylesheet. This one line is what makes all the design appear. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ============ HEADER: your name + the menu ============ -->
+    <header class="site-header">
+      <a href="#top" class="brand">
+        <!-- alt="" (empty) = decorative: your name is right next to it, so don't read it twice -->
+        <img src="images/favicon.svg" alt="" width="32" height="32" />
+        Saroj Burlakoti
+      </a>
+      <nav aria-label="Main menu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#presentations">Presentations</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO: the first thing visitors see ============ -->
+      <section class="hero">
+        <!--
+          <img> shows a picture. It has no closing tag.
+            src    = where the image file is (images folder → profile.jpg)
+            alt    = a description read aloud to blind visitors, and shown if the image fails to load
+            width/height = the file's real size, so the browser saves the right
+                           amount of space before the photo arrives (no jumping page)
+        -->
+        <img
+          class="profile-photo"
+          src="images/profile.jpg"
+          alt="Portrait of Saroj Burlakoti"
+          width="640"
+          height="800"
+        />
+
+        <!-- LESSON 3: this <div> groups the text so CSS can place it beside the photo. -->
+        <div class="hero-text">
+          <p class="eyebrow">
+            <!-- alt="" because the university name is written right next to the logo -->
+            <img class="usu-logo" src="images/usu-logo.png" alt="" width="133" height="123" />
+            Utah State University · Logan, Utah
+          </p>
+          <h1>Saroj Burlakoti</h1>
+          <p class="hero-title">Ph.D. Researcher in Horticulture & Plant Science</p>
+          <p class="hero-focus">Sustainable Horticulture · Water Conservation · Agricultural Technology</p>
+
+          <div class="hero-actions">
+            <!-- "mailto:" links open the visitor's email app. -->
+            <a class="btn btn-primary" href="mailto:sburlakoti129@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/sburlakoti129/">LinkedIn</a>
+            <a class="btn" href="https://scholar.google.com/citations?hl=en&user=j0VjqikAAAAJ">Google Scholar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="section">
+        <h2>About</h2>
+        <p>
+          I am a Ph.D. researcher in Plant Sciences (Horticulture) at Utah State University, specializing in
+          sustainable horticulture, water conservation, plant physiology, and climate-resilient landscapes. My
+          research integrates greenhouse and field experimentation with sensor-based irrigation, thermal imaging,
+          plant phenotyping, and emerging agricultural technologies.
+        </p>
+        <p>
+          My work focuses on developing practical, science-based solutions to improve water and nutrient use
+          efficiency, plant performance, and environmental sustainability. I am particularly interested in
+          translating scientific research into practical applications for horticultural production, landscape
+          management, and sustainable agriculture.
+        </p>
+        <p>
+          Alongside plant science, I build computer vision and deep learning tools (U-Net, DeepLabV3+, Mask R-CNN)
+          that turn UAV and plant images into measurable traits. I also mentor undergraduate and graduate student
+          researchers and share results with growers and the green industry through Extension programs.
+        </p>
+
+        <!-- "At a glance" numbers. Update these when you add new items below! -->
+        <ul class="stats" aria-label="At a glance">
+          <li><span class="stat-number">14</span><span class="stat-label">Publications</span></li>
+          <li><span class="stat-number">13</span><span class="stat-label">Conference presentations</span></li>
+          <li><span class="stat-number">11</span><span class="stat-label">Awards &amp; scholarships</span></li>
+          <li><span class="stat-number">8</span><span class="stat-label">Extension &amp; outreach events</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ RESEARCH: areas (icon cards) + selected projects ============ -->
+      <!-- class="section alt": an element can have TWO classes. "alt" = the alternate background color. -->
+      <section id="research" class="section alt">
+        <h2>Research</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- leaf -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+            </div>
+            <h3>Climate Ready Vines</h3>
+            <p>
+              A multi-institutional research initiative evaluating ornamental vines for drought tolerance, water
+              conservation, canopy cooling, and urban heat island mitigation across the western United States.
+            </p>
+            <p class="talk-award">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg>
+              Sustainability Award, 2026
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- water drop + sensor signal -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M10 21.5a6 6 0 0 0 6-6C16 11.5 10 4 10 4S4 11.5 4 15.5a6 6 0 0 0 6 6Z" /><path d="M17 2.5a5 5 0 0 1 4.5 4.5" /><path d="M17 6a1.6 1.6 0 0 1 1.2 1.2" /></svg>
+            </div>
+            <h3>Sensor-Based Automated Irrigation</h3>
+            <p>
+              Development and implementation of automated irrigation systems using soil moisture sensors, Campbell
+              Scientific dataloggers, and programmable irrigation control to improve water use efficiency.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- thermometer + sun -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 9a4 4 0 0 0-2 7.5" /><path d="M12 3v2" /><path d="m6.6 18.4-1.4 1.4" /><path d="M20 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /><path d="M4 13H2" /><path d="M6.34 7.34 4.93 5.93" /></svg>
+            </div>
+            <h3>Plant Canopy Cooling and Thermal Imaging</h3>
+            <p>
+              Evaluation of ornamental plant cooling performance under different irrigation regimes using thermal
+              imaging, canopy area measurements, and physiological assessments.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- scanning eye -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="1" /><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></svg>
+            </div>
+            <h3>Computer Vision and Plant Phenotyping</h3>
+            <p>
+              Application and evaluation of image processing and computer vision approaches for plant canopy
+              segmentation, growth assessment, and automated phenotyping.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- drone: four rotors, four arms, one body -->
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.6" /><circle cx="19" cy="5" r="2.6" /><circle cx="5" cy="19" r="2.6" /><circle cx="19" cy="19" r="2.6" /><path d="M6.9 6.9 9 9M17.1 6.9 15 9M6.9 17.1 9 15M17.1 17.1 15 15" /><rect x="9" y="9" width="6" height="6" rx="1.5" /></svg>
+            </div>
+            <h3>UAV-Based Agricultural Monitoring</h3>
+            <p>
+              Application of RGB, multispectral, and thermal UAV imagery for crop monitoring, weed mapping, and
+              agricultural data collection.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- lab flask -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></svg>
+            </div>
+            <h3>Sustainable Nutrient Management</h3>
+            <p>
+              Evaluation of fertilizer application strategies to improve nutrient use efficiency and reduce
+              environmental impacts in container nursery production.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- seedling in a pot -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M5 14h14" /><path d="M6.5 14l1.3 7h8.4l1.3-7" /><path d="M12 14V9" /><path d="M12 10c0-3 2-5 5.5-5 0 3-2 5-5.5 5Z" /><path d="M12 11.5c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4Z" /></svg>
+            </div>
+            <h3>Sustainable Growing Media</h3>
+            <p>
+              Investigation of coconut coir and biochar as alternative growing media components for sustainable
+              ornamental plant production.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- plant floating on water -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M12 16V6.5" /><path d="M12 11.5c-1-3-3.5-4-6-3.5 1 2.5 3.5 4 6 3.5Z" /><path d="M12 9.5c1-3 3.5-4 6-3.5-1 2.5-3.5 4-6 3.5Z" /></svg>
+            </div>
+            <h3>Floating Treatment Wetlands</h3>
+            <p>
+              Evaluation of ornamental plants for nutrient removal and water quality improvement under different
+              environmental conditions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <!-- flame -->
+              <svg class="icon" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+            </div>
+            <h3>Landscape Plant Flammability</h3>
+            <p>
+              Investigation of ornamental vine combustion characteristics and their potential implications for
+              fire-resilient landscapes.
+            </p>
+          </article>
+        </div>
+
+        <!-- ---- Selected projects (from the CV) ---- -->
+        <h3 class="subheading">Selected Projects</h3>
+        <div class="projects">
+          <!-- "project-featured" makes this first project span the full width -->
+          <article class="project project-featured">
+            <div class="project-head">
+              <h4>UAV Weed Detection Datasets (USU-Corn-WeedDB &amp; Vines-DB)</h4>
+              <span class="project-years">2024 – 2026</span>
+            </div>
+            <p>
+              Led field data collection and curation of UAV RGB image datasets for multi-species weed detection in
+              forage corn and ornamental vine fields, designed to support precision weed management pipelines.
+              Published as arXiv preprints (2026).
+            </p>
+            <ul class="tags">
+              <li>UAV RGB imagery</li>
+              <li>Dataset curation</li>
+              <li>Weed detection</li>
+              <li>Precision weed management</li>
+            </ul>
+            <p class="project-link">
+              <a href="https://arxiv.org/abs/2606.06709">USU-Corn-WeedDB on arXiv →</a> ·
+              <a href="https://arxiv.org/abs/2606.18484">Vines-DB on arXiv →</a>
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h4>Plant Canopy Segmentation Pipeline for Perennial Systems</h4>
+              <span class="project-years">2023 – 2025</span>
+            </div>
+            <p>
+              Developed U-Net and DeepLabV3+ models in PyTorch for automated canopy cover extraction, achieving
+              <strong>&gt;90% mean IoU</strong> across vine datasets spanning multiple species and field conditions.
+            </p>
+            <ul class="tags">
+              <li>PyTorch</li>
+              <li>U-Net</li>
+              <li>DeepLabV3+</li>
+              <li>Semantic segmentation</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h4>Instance Segmentation of Ornamental Vine Species</h4>
+              <span class="project-years">2023 – 2025</span>
+            </div>
+            <p>
+              Trained Mask R-CNN and SOLOv2 on COCO-annotated vine datasets (7–9 classes) for species-level
+              identification and real-world canopy area estimation, applicable to perennial horticultural crop
+              management.
+            </p>
+            <ul class="tags">
+              <li>Mask R-CNN</li>
+              <li>SOLOv2</li>
+              <li>COCO annotation</li>
+              <li>Instance segmentation</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h4>Sensor-Integrated Irrigation and Stress Phenotyping Trials</h4>
+              <span class="project-years">2022 – 2024</span>
+            </div>
+            <p>
+              Designed lysimeter experiments linking soil moisture dynamics to plant canopy thermal response,
+              enabling data-driven irrigation management decisions in ornamental and landscape systems.
+            </p>
+            <ul class="tags">
+              <li>Lysimeters</li>
+              <li>CR1000 dataloggers</li>
+              <li>VWC probes</li>
+              <li>Thermal response</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h4>Sustainable Nutrient Management in Ornamental Ground Covers</h4>
+              <span class="project-years">2022 – 2023</span>
+            </div>
+            <p>
+              Evaluated phosphorus and nitrogen application rates in <em>Lysimachia nummularia</em> and
+              <em>Vinca minor</em> to optimize growth while reducing nutrient leaching, directly relevant to
+              sustainable production and water quality.
+            </p>
+            <ul class="tags">
+              <li>Phosphorus &amp; nitrogen</li>
+              <li>Nutrient leaching</li>
+              <li>Ground covers</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PUBLICATIONS ============ -->
+      <!--
+        HOW TO ADD A PUBLICATION: copy one <li class="pub"> ... </li> block into
+        the right group and change the text. Wrap YOUR name in <strong> ... </strong>.
+      -->
+      <section id="publications" class="section">
+        <h2>Publications</h2>
+        <div class="pub-groups">
+          <div class="pub-group">
+            <h3>
+              <!-- document -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M16 13H8M16 17H8M10 9H8" /></svg>
+              Peer-Reviewed Journal Articles
+            </h3>
+            <ol class="pubs">
+              <li class="pub">
+                <p class="pub-title">
+                  Multi-class segmentation of ornamental vine canopies: A comparative study of modern deep learning
+                  architectures for field-based phenotyping
+                  <span class="badge badge-status">In press</span>
+                </p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Bugbee, B., Zhang, W., Sun, Y., Ossola, A., Etienne, A., Poudyal, S. (2026)</p>
+                <p class="pub-venue"><em>Journal of Agriculture and Food Research</em></p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Evaluating Pine Bark, Coconut Coir, Rice Husk, and Zeolite as Bioreactors Substrates for Nutrient Removal and Their Reuse as Plant Growth Media</p>
+                <p class="pub-authors">Poudyal, S., <strong>Burlakoti, S.</strong>, Regmi, A., Kathi, S., Simpson, C. (2026)</p>
+                <p class="pub-venue">
+                  <em>HortTechnology</em>, 36(4), 650–660 ·
+                  <a href="https://journals.ashs.org/view/journals/horttech/36/4/article-p650.xml">Read article</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Morpho-physiological and Molecular Responses of Rice Under Multiple Abiotic Stresses with Adaptation and Management Perspectives</p>
+                <p class="pub-authors">Khanal, D., Bhandari, U., Yadav, S.P.S., <strong>Burlakoti, S.</strong>, Banjade, D., Sharma, S., et al. (2026)</p>
+                <p class="pub-venue">
+                  <em>Journal of Crop Health</em>, 78(3), 77 ·
+                  <a href="https://link.springer.com/article/10.1007/s10343-026-01340-y">Read article</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Optimizing phosphorus fertilization for two commonly grown ground covers: creeping jenny and periwinkle</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Poudyal, S. (2024)</p>
+                <p class="pub-venue">
+                  <em>Journal of Plant Nutrition</em>, 47(15), 2406–2418 ·
+                  <a href="https://www.tandfonline.com/doi/abs/10.1080/01904167.2024.2354174">Read article</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Beneficial plant–microbe interactions and stress tolerance in maize</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Devkota, A.R., Poudyal, S., Kaundal, A. (2024)</p>
+                <p class="pub-venue">
+                  <em>Applied Microbiology</em>, 4(3), 1000–1015 ·
+                  <a href="https://www.mdpi.com/2673-8007/4/3/68">Read article</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Effects of Soil Moisture Regime on Tomato Yield</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Khanal, A., Regmi, M., KC, B. (2024)</p>
+                <p class="pub-venue">
+                  <em>Nepalese Horticulture</em>, 18(1), 1–7 ·
+                  <a href="https://horticulturenepal.org/uploads/main_attachment/1736499213_NEP_HORT_2024_1.pdf">Read article (PDF)</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Effect of Different Levels of Charcoal and Nitrogen on Growth and Yield Traits of Broccoli</p>
+                <p class="pub-authors">Bhattarai, P., Lamichhane, B., Subedi, P., Khanal, A., <strong>Burlakoti, S.</strong>, Shrestha, J. (2022)</p>
+                <p class="pub-venue">
+                  <em>Agraarteadus / Journal of Agricultural Science</em>, 33(1), 59–66 ·
+                  <a href="https://dspace.emu.ee/server/api/core/bitstreams/421382fb-f275-43a5-b146-5a2fa21f9361/content">Read article (PDF)</a>
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pub-group">
+            <h3>
+              <!-- presentation screen -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              Conference Papers
+            </h3>
+            <ol class="pubs">
+              <li class="pub">
+                <p class="pub-title">Multi-Class Instance Segmentation of Ornamental Vine Canopies: A Comparative Study of Modern Deep Learning Architectures for Field-Based Phenotyping</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Etienne, A., Bugbee, B., Sun, Y., Zhang, W., Ossola, A., Poudyal, S. (2026)</p>
+                <p class="pub-venue"><em>2026 ASABE Annual International Meeting</em>, Indianapolis, IN</p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Multi-species weed detection using supervised (CNN and transformer-based) and semi-supervised learning approaches in corn field</p>
+                <p class="pub-authors">Bhandari, U., <strong>Burlakoti, S.</strong>, Miller, R., Young, S., Westra, E., Etienne, A. (2026)</p>
+                <p class="pub-venue"><em>2026 ASABE Annual International Meeting</em>, Indianapolis, IN</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pub-group">
+            <h3>
+              <!-- database -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>
+              Preprints &amp; Datasets
+            </h3>
+            <ol class="pubs">
+              <li class="pub">
+                <p class="pub-title">Vines-DB: An RGB image dataset for multi-species ornamental vine segmentation</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Etienne, A., Poudyal, S. (2026)</p>
+                <p class="pub-venue">
+                  <em>arXiv preprint</em> arXiv:2606.18484 ·
+                  <a href="https://arxiv.org/abs/2606.18484">Read on arXiv</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">USU-Corn-WeedDB: A UAV RGB Image Dataset for Multi-Species Weed Detection in Forage Corn</p>
+                <p class="pub-authors">Bhandari, U., <strong>Burlakoti, S.</strong>, Miller, R., Young, S., Westra, E., Etienne, A. (2026)</p>
+                <p class="pub-venue">
+                  <em>arXiv preprint</em> arXiv:2606.06709 ·
+                  <a href="https://arxiv.org/abs/2606.06709">Read on arXiv</a>
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pub-group">
+            <h3>
+              <!-- open book -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+              Extension Publications
+            </h3>
+            <ol class="pubs">
+              <li class="pub">
+                <p class="pub-title">Vines in the Landscape: Japanese Wisteria</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Sun, Y., Poudyal, S. (2026)</p>
+                <p class="pub-venue">
+                  <em>Utah State University Extension</em> ·
+                  <a href="https://digitalcommons.usu.edu/extension_curall/2638/">Read fact sheet</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Vines in the Landscape: Goldflame Honeysuckle</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Sun, Y., Poudyal, S. (2026)</p>
+                <p class="pub-venue">
+                  <em>Utah State University Extension</em> ·
+                  <a href="https://digitalcommons.usu.edu/extension_curall/2590/">Read fact sheet</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Vines in the Landscape: Virginia Creeper</p>
+                <p class="pub-authors"><strong>Burlakoti, S.</strong>, Sun, Y., Poudyal, S. (2026)</p>
+                <p class="pub-venue">
+                  <em>Utah State University Extension</em> ·
+                  <a href="https://digitalcommons.usu.edu/extension_curall/2587/">Read fact sheet</a>
+                </p>
+              </li>
+              <li class="pub">
+                <p class="pub-title">Reusing Irrigation Return Flow Water in Nursery Production: Opportunities and Considerations in Utah</p>
+                <p class="pub-authors">Poudyal, S., Nepal, P., <strong>Burlakoti, S.</strong>, Chaudhary, A. (2026)</p>
+                <p class="pub-venue">
+                  <em>Utah State University Extension</em> ·
+                  <a href="https://projects.sare.org/media/pdf/W/o/r/Working-draft-for-water_reuse_possibility_in_utah_manual.pdf">Read (PDF)</a>
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="section-more">
+          <a href="https://scholar.google.com/citations?hl=en&user=j0VjqikAAAAJ">See all publications on Google Scholar →</a>
+        </p>
+      </section>
+
+      <!-- ============ PRESENTATIONS ============ -->
+      <!--
+        HOW TO ADD A PRESENTATION: copy one whole <article class="talk"> ... </article>
+        block, paste it, and change the text. Keep the newest at the top.
+          Oral talk:  <span class="badge badge-oral">Oral</span>
+          Poster:     <span class="badge badge-poster">Poster</span>
+        If it didn't win an award, leave out the <p class="talk-award"> line.
+      -->
+      <section id="presentations" class="section alt">
+        <h2>Presentations</h2>
+        <p class="section-intro">8 oral presentations and 5 posters at national, international and regional conferences.</p>
+        <div class="talks">
+          <article class="talk">
+            <p class="talk-year">2026</p>
+            <div>
+              <span class="badge badge-poster">Poster</span>
+              <h3>Multi-class segmentation of ornamental vine canopies: A comparative study of modern deep learning architectures for field-based phenotyping</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Etienne, A., Sun, Y., Ossola, A., Zhang, W., Bugbee, B., Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · Dallas, TX · August 2026</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2026</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Multi-class segmentation of ornamental vine canopies: A comparative study of modern deep learning architectures for field-based phenotyping</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Etienne, A., Sun, Y., Ossola, A., Zhang, W., Bugbee, B., Poudyal, S.</p>
+              <p class="talk-venue">ASABE Annual International Meeting (AIM) · Indianapolis, IN · July 15, 2026</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2026</p>
+            <div>
+              <span class="badge badge-poster">Poster</span>
+              <h3>Comparison of different machine learning methods for canopy cover estimation using RGB images</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Bhandari, U., Etienne, A., Sun, Y., Ossola, A., Zhang, W., Bugbee, B., Poudyal, S.</p>
+              <p class="talk-venue">Agricultural Equipment Technology Conference · Louisville, KY · February 9, 2026</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2025</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Cooling Potential of Ornamental Vines Under Different Irrigation Regimes for Urban Heat Mitigation</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · New Orleans, LA · July 31, 2025</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2025</p>
+            <div>
+              <span class="badge badge-oral">Oral · Lightning talk</span>
+              <h3>Estimation of Canopy Cover Area in Ornamental Vines Using an Improved U-Net Model</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · New Orleans, LA · July 31, 2025</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2025</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Use of Thermal Imaging to Assess Cooling Potential of Ornamental Vines</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Sun, Y., Ossola, A., Zhang, W., Bugbee, B., Poudyal, S.</p>
+              <p class="talk-venue">Student Research Symposium, Utah State University · April 9, 2025</p>
+              <p class="talk-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg>
+                Best Graduate Oral Presentation (Life Science)
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2024</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Exploring Nitrogen Uptake Dynamics of Wetland Plants in Floating Treatment Wetlands</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Kopp, K., Stott, L., Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · Honolulu, HI · September 23–27, 2024</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2024</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Sustainable Fertilizer Management Practices for Container Nursery Production</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong></p>
+              <p class="talk-venue">ASHS Annual Conference · Honolulu, HI · September 23–27, 2024</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2024</p>
+            <div>
+              <span class="badge badge-poster">Poster</span>
+              <h3>Effect of Coconut Coir and Biochar Media on Ornamental Plant Growth and Nutrient Leaching</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Kopp, K., Stott, L., Shreckhise, J., Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · Honolulu, HI · September 23–27, 2024</p>
+              <p class="talk-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg>
+                Third Place, Ph.D. Poster Competition
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2024</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Exploring Nitrogen Uptake Dynamics of Wetland Plants in Floating Treatment Wetlands</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Kopp, K., Stott, L., Poudyal, S.</p>
+              <p class="talk-venue">Student Research Symposium, Utah State University · April 9–10, 2024</p>
+              <p class="talk-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg>
+                Best Graduate Oral Presentation (Physical Science)
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2024</p>
+            <div>
+              <span class="badge badge-poster">Poster</span>
+              <h3>Exploring Nitrogen Uptake Dynamics of Wetland Plants in Floating Treatment Wetlands</h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Kopp, K., Stott, L., Poudyal, S.</p>
+              <p class="talk-venue">Spring Runoff Conference · Utah · March 26–27, 2024</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2023</p>
+            <div>
+              <span class="badge badge-oral">Oral</span>
+              <h3>Effect of Different Rates of Phosphorus Application in <em>Lysimachia nummularia</em> and <em>Vinca minor</em></h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Poudyal, S.</p>
+              <p class="talk-venue">ASHS Annual Conference · Orlando, FL · July 31 – August 4, 2023</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <p class="talk-year">2023</p>
+            <div>
+              <span class="badge badge-poster">Poster</span>
+              <h3>Effect of Different Rates of Phosphorus Application in <em>Lysimachia nummularia</em> and <em>Vinca minor</em></h3>
+              <p class="talk-authors"><strong>Burlakoti, S.</strong>, Poudyal, S.</p>
+              <p class="talk-venue">Student Research Symposium, Utah State University · April 21, 2023</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE: a timeline, newest first ============ -->
+      <section id="experience" class="section">
+        <h2>Experience</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="when">2022 – Present</p>
+            <div>
+              <h3>Graduate Research Assistant</h3>
+              <p class="where">
+                Department of Plants, Soils and Climate · Center for Water-Efficient Landscaping (CWEL),
+                Utah State University
+              </p>
+              <ul>
+                <li>Designed and conducted field, greenhouse, and laboratory experiments in perennial horticultural systems (ornamental vines, container nursery crops, wetland plants), including multi-site trials across Utah.</li>
+                <li>Led UAV field data collection campaigns for weed detection in forage corn and vine canopies; coordinated site access with growers and managed flight planning and data curation.</li>
+                <li>Applied deep learning architectures (U-Net, DeepLabV3+, Mask R-CNN) to segment plant canopies and detect multi-species weed populations from UAV RGB and multispectral imagery.</li>
+                <li>Developed and validated sensor-integrated lysimeter irrigation systems (30+ replications, CR1000 dataloggers, VWC probes) to quantify water stress responses in ornamental crops.</li>
+                <li>Processed FLIR thermal imagery to quantify canopy temperature differentials and detect early water stress in container-grown ornamentals.</li>
+                <li>Conducted applied research on sustainable nutrient management (phosphorus and nitrogen optimization) in ornamental ground covers and container nursery production.</li>
+                <li>Contributed to studies on floating treatment wetlands for nitrogen uptake, relevant to water quality management in horticultural production systems.</li>
+                <li>Built image analytics pipelines (Python, PlantCV, OpenCV) to automate trait extraction from more than 1,000 plant images, enabling high-throughput phenotyping.</li>
+                <li>Assisted in supervising and mentoring graduate and undergraduate student researchers in day-to-day field and laboratory operations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <p class="when">2020 – 2021</p>
+            <div>
+              <h3>Project Officer</h3>
+              <!-- <br /> = line break: starts a new line inside the same paragraph -->
+              <p class="where">
+                Dalit Social Development Center (DSDC) · Nepal<br />
+                <em>Project: Reviving Economy of COVID-19 Affected Communities in Nepal (RECOV)</em>
+              </p>
+              <ul>
+                <li>Coordinated agricultural development and livelihood recovery activities under a community-focused project with a planned budget of NPR 8.68 million.</li>
+                <li>Organized farmer training programs on vegetable and cash crop production, livestock management, agricultural entrepreneurship, and farm business management.</li>
+                <li>Coordinated agricultural input and technology support for farmers, women entrepreneurs, and returning migrant workers to restore income-generating activities.</li>
+                <li>Facilitated irrigation needs assessments and the adoption of irrigation technologies, including drip irrigation, shallow tube wells, irrigation canals, and pump systems.</li>
+                <li>Conducted agricultural value chain assessments to identify potential subsectors, market opportunities, and opportunities for farm product diversification.</li>
+                <li>Strengthened agricultural market linkages among farmers, buyers, input suppliers, processors, financial institutions, and agricultural service providers.</li>
+                <li>Coordinated with local governments, community organizations, and other stakeholders to implement sustainable agricultural and rural development initiatives.</li>
+                <li>Supported project planning, budget implementation, field monitoring, periodic progress reviews, documentation, and evaluation activities.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <!-- TODO: add the years and the school/college name for this job -->
+            <p class="when">Teaching</p>
+            <div>
+              <h3>Lecturer</h3>
+              <ul>
+                <li>Delivered introductory horticulture instruction to diploma-level students.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION ============ -->
+      <section id="education" class="section alt">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="when">2024 – Present</p>
+            <div>
+              <h3>Ph.D. in Plant Sciences (Horticulture)</h3>
+              <p class="where">Utah State University, Logan, Utah</p>
+              <p>Expected graduation: May 2027</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <p class="when">2022 – 2024</p>
+            <div>
+              <h3>M.S. in Plant Sciences (Horticulture)</h3>
+              <p class="where">Utah State University, Logan, Utah</p>
+              <p><strong>Thesis:</strong> Sustainable Fertilizer Management for Container Nursery Production</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <p class="when">2016 – 2020</p>
+            <div>
+              <h3>B.S. in Agriculture</h3>
+              <p class="where">Institute of Agriculture and Animal Science, Lamjung · Tribhuvan University, Nepal</p>
+              <p>Recipient of a full-merit scholarship.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS: six groups, each a list of "tags" ============ -->
+      <section id="skills" class="section">
+        <h2>Technical Expertise</h2>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>
+              <!-- seedling -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9" /><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6Z" /><path d="M12 14.5c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z" /><path d="M8 21h8" /></svg>
+              Horticulture & Plant Science
+            </h3>
+            <ul class="tags">
+              <li>Plant physiology</li>
+              <li>Plant stress physiology</li>
+              <li>Plant nutrition</li>
+              <li>Nursery production</li>
+              <li>Irrigation management</li>
+              <li>Water conservation</li>
+              <li>Weed identification &amp; management</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <!-- flask -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></svg>
+              Field & Lab Methods
+            </h3>
+            <ul class="tags">
+              <li>Field &amp; greenhouse experimental design</li>
+              <li>Growth chamber trials</li>
+              <li>Lysimeter systems</li>
+              <li>Sensor calibration</li>
+              <li>Tissue analysis</li>
+              <li>Plant phenotyping</li>
+              <li>Grower &amp; stakeholder coordination</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <!-- drone -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6" /><circle cx="19" cy="5" r="2.6" /><circle cx="5" cy="19" r="2.6" /><circle cx="19" cy="19" r="2.6" /><path d="M6.9 6.9 9 9M17.1 6.9 15 9M6.9 17.1 9 15M17.1 17.1 15 15" /><rect x="9" y="9" width="6" height="6" rx="1.5" /></svg>
+              Sensors & Remote Sensing
+            </h3>
+            <ul class="tags">
+              <li>Campbell Scientific CR1000X</li>
+              <li>CRBasic</li>
+              <li>VWC soil moisture probes</li>
+              <li>Environmental monitoring</li>
+              <li>UAV RGB &amp; multispectral imagery</li>
+              <li>FLIR thermal imaging</li>
+              <li>Pix4DMapper</li>
+              <li>ArcGIS</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <!-- scanning eye -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="1" /><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></svg>
+              Computer Vision & AI
+            </h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>PyTorch</li>
+              <li>TensorFlow</li>
+              <li>Detectron2</li>
+              <li>OpenCV</li>
+              <li>PlantCV</li>
+              <li>ImageJ</li>
+              <li>U-Net</li>
+              <li>DeepLabV3+</li>
+              <li>Mask R-CNN</li>
+              <li>SOLOv2</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <!-- bar chart -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>
+              Statistics & Data
+            </h3>
+            <ul class="tags">
+              <li>R (tidyverse, ggplot2, lme4)</li>
+              <li>SAS</li>
+              <li>Minitab</li>
+              <li>ANOVA</li>
+              <li>Regression</li>
+              <li>Mixed models</li>
+              <li>Multivariate analysis</li>
+              <li>Linux command line</li>
+              <li>Microsoft Office</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>
+              <!-- presentation board -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              Scientific Communication
+            </h3>
+            <ul class="tags">
+              <li>Peer-reviewed manuscripts</li>
+              <li>Conference presentations</li>
+              <li>Extension &amp; outreach</li>
+              <li>Student mentoring</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OUTREACH + LEADERSHIP ============ -->
+      <section id="outreach" class="section alt">
+        <h2>Outreach & Leadership</h2>
+        <div class="two-col">
+          <div>
+            <h3>
+              <!-- megaphone -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>
+              Extension, Outreach & Training
+            </h3>
+            <ul class="item-list">
+              <li>
+                <span class="item-role">Presenter · October 17, 2025</span>
+                <span class="item-title">Graduate Student Exploration Day</span>
+                <span class="item-meta">Utah State University</span>
+              </li>
+              <li>
+                <span class="item-role">Facilitator · January 2025</span>
+                <span class="item-title">Smart Irrigation Controller Installation Demonstration</span>
+                <span class="item-meta">Utah Green Industry Conference</span>
+              </li>
+              <li>
+                <span class="item-role">Moderator · September 2024</span>
+                <span class="item-title">Plasticulture Session</span>
+                <span class="item-meta">ASHS Annual Conference, Honolulu, HI</span>
+              </li>
+              <li>
+                <span class="item-role">Presenter · August 2024</span>
+                <span class="item-title">Climate Ready Vines Plant Irrigation Trial</span>
+                <span class="item-meta">CWEL Field Day</span>
+              </li>
+              <li>
+                <span class="item-role">Presenter · October 2023</span>
+                <span class="item-title">Graduate Student Exploration Day</span>
+                <span class="item-meta">Utah State University</span>
+              </li>
+              <li>
+                <span class="item-role">Moderator · September 2023</span>
+                <span class="item-title">Workshop on Water Recycling in Utah Landscapes and Nursery Industry</span>
+              </li>
+              <li>
+                <span class="item-role">Presenter · September 2022</span>
+                <span class="item-title">Fertilizer Optimization in Ornamental Ground Covers</span>
+                <span class="item-meta">CWEL Virtual Field Day</span>
+              </li>
+              <li>
+                <span class="item-role">Trainer · 2017 – 2018</span>
+                <span class="item-title">Agricultural training programs for rural women farmers</span>
+                <span class="item-meta">Lamjung, Nepal · 60+ participants across multiple workshops</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>
+              <!-- people -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+              Leadership & Service
+            </h3>
+            <ul class="item-list">
+              <li>
+                <span class="item-title">President, International Student Council</span>
+                <span class="item-meta">Utah State University · 2024–2025</span>
+              </li>
+              <li>
+                <span class="item-title">Global Engagement Ambassador</span>
+                <span class="item-meta">Utah State University · 2025</span>
+              </li>
+              <li>
+                <span class="item-title">Vice-President (Technology, Recreation &amp; Service), International Student Council</span>
+                <span class="item-meta">Utah State University · 2023–2024</span>
+              </li>
+              <li>
+                <span class="item-title">President, Nepalese Student Association</span>
+                <span class="item-meta">Utah State University · 2023–2024</span>
+              </li>
+              <li>
+                <span class="item-title">Undergraduate Research Proposal Reviewer</span>
+                <span class="item-meta">Utah State University · 2023–2024</span>
+              </li>
+            </ul>
+
+            <h3 class="h3-spaced">
+              <!-- ID card -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6.5 16c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2" /><path d="M14 10h4M14 14h3" /></svg>
+              Professional Memberships
+            </h3>
+            <ul class="item-list">
+              <li>
+                <span class="item-title">American Society for Horticultural Science (ASHS)</span>
+                <span class="item-meta">2022 – Present</span>
+              </li>
+              <li>
+                <span class="item-title">AmericanHort</span>
+                <span class="item-meta">2023 – Present</span>
+              </li>
+              <li>
+                <span class="item-title">American Society of Agricultural and Biological Engineers (ASABE)</span>
+                <span class="item-meta">2025 – Present</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AWARDS ============ -->
+      <section id="awards" class="section">
+        <h2>Awards & Scholarships</h2>
+        <div class="two-col">
+          <div>
+            <h3>
+              <!-- award ribbon -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg>
+              Honors & Awards
+            </h3>
+            <ul class="item-list">
+              <li>
+                <span class="item-title">Sustainability Award</span>
+                <span class="item-meta">Climate Ready Vines Project · 2026</span>
+              </li>
+              <li>
+                <span class="item-title">Best Graduate Oral Presentation (Life Science)</span>
+                <span class="item-meta">Student Research Symposium, Utah State University · 2025</span>
+              </li>
+              <li>
+                <span class="item-title">Third Place, Ph.D. Poster Competition</span>
+                <span class="item-meta">American Society for Horticultural Science Annual Conference · 2024</span>
+              </li>
+              <li>
+                <span class="item-title">Best Graduate Oral Presentation (Physical Science)</span>
+                <span class="item-meta">Student Research Symposium, Utah State University · 2024</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>
+              <!-- graduation cap -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+              Scholarships & Grants
+            </h3>
+            <ul class="item-list">
+              <li>
+                <span class="item-title">H. Grant &amp; Gayle P. Vest Scholarship</span>
+                <span class="item-meta">Utah State University · 2024</span>
+              </li>
+              <li>
+                <span class="item-title">Elva Acklam &amp; Arvil L. Stark Scholarship</span>
+                <span class="item-meta">Utah State University · 2024 &amp; 2025</span>
+              </li>
+              <li>
+                <span class="item-title">ASHS Graduate Student Travel Grant</span>
+                <span class="item-meta">2023, 2024 &amp; 2025</span>
+              </li>
+              <li>
+                <span class="item-title">Ambassador Ardeshir Zahedi International Endowment Scholarship</span>
+                <span class="item-meta">Utah State University · 2023</span>
+              </li>
+              <li>
+                <span class="item-title">Global Engagement Student Leadership Scholarship</span>
+                <span class="item-meta">Utah State University · 2022 &amp; 2024</span>
+              </li>
+              <li>
+                <span class="item-title">Office of Research Travel Grant</span>
+                <span class="item-meta">Utah State University</span>
+              </li>
+              <li>
+                <span class="item-title">Full-Merit Undergraduate Scholarship</span>
+                <span class="item-meta">Tribhuvan University · 2016–2020</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GALLERY ============ -->
+      <!--
+        <figure> = a picture together with its caption; <figcaption> = the caption.
+        loading="lazy" = don't download the photo until the visitor scrolls near it.
+        That keeps the top of the page fast.
+
+        HOW TO ADD A PHOTO:
+          1. Shrink it first. Phone photos are about 5 MB; aim for under 300 KB.
+             750 × 1000 pixels is plenty.
+          2. Put it in the images/gallery/ folder.
+          3. Copy one <figure> ... </figure> block and change src, alt, and the caption.
+          Wide panorama?   use <figure class="gallery-banner"> (whole width)
+          Landscape photo? use <figure class="gallery-wide">   (two columns)
+      -->
+      <section id="gallery" class="section alt">
+        <h2>Gallery</h2>
+        <div class="gallery">
+          <!-- class="gallery-banner" = this photo stretches across the whole gallery (for wide panoramas) -->
+          <figure class="gallery-banner">
+            <img
+              src="images/gallery/vines-trial-panorama.jpg"
+              alt="Wide view of a field of ornamental vines climbing tall wire-mesh trellises under a clear blue sky, with mountains behind"
+              width="1400"
+              height="676"
+              loading="lazy"
+            />
+            <figcaption>The Climate Ready Vines field trial in full summer growth</figcaption>
+          </figure>
+
+          <!-- class="gallery-wide" = this photo takes two columns (for landscape photos) -->
+          <figure class="gallery-wide">
+            <img
+              src="images/gallery/honeysuckle-bloom.jpg"
+              alt="A honeysuckle vine with clusters of pink and red tubular flowers climbing a wire trellis in a field plot"
+              width="1000"
+              height="750"
+              loading="lazy"
+            />
+            <figcaption>Goldflame honeysuckle in bloom on a trial trellis</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/vines-irrigation-install.jpg"
+              alt="Two researchers kneeling in a field, assembling white PVC irrigation pipes beside rows of young vines on wire trellises"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Assembling the irrigation system for the Climate Ready Vines field trial</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/vines-trellis-planting.jpg"
+              alt="A researcher fastening a wire trellis panel next to a newly planted vine in a field plot"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Planting vines and installing trellises for the Climate Ready Vines trial</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/ashs-conference.jpg"
+              alt="Saroj Burlakoti standing in front of the American Society for Horticultural Science conference banner"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>At the American Society for Horticultural Science (ASHS) Annual Conference</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/cr1000-datalogger.jpg"
+              alt="An open control box packed with labelled, colour-coded wires connecting a Campbell Scientific CR1000 datalogger, power supply, multiplexers and relay boards"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Inside the control box: the CR1000 datalogger behind the sensor-based irrigation system</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/mums-utility-vehicle.jpg"
+              alt="Saroj Burlakoti standing beside a utility vehicle loaded with pink potted chrysanthemums under a bright blue sky"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Moving a load of potted chrysanthemums on a fall day</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/gallery/ashs-conference-2.jpg"
+              alt="Saroj Burlakoti wearing a conference badge with a travel grant ribbon, standing beside an ASHS welcome banner"
+              width="750"
+              height="1000"
+              loading="lazy"
+            />
+            <figcaption>Attending the ASHS Annual Conference as a travel grant recipient</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section contact">
+        <h2>Contact</h2>
+        <p>Get in touch about research, collaborations, or opportunities.</p>
+        <ul class="contact-links">
+          <li><a href="mailto:sburlakoti129@gmail.com">sburlakoti129@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/sburlakoti129/">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&user=j0VjqikAAAAJ">Google Scholar</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <p>© 2026 Saroj Burlakoti · Logan, Utah</p>
+    </footer>
+  </body>
+</html>

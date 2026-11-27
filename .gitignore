@@ -1,0 +1,2 @@
+# macOS creates these hidden files in every folder; keep them out of the website
+.DS_Store
